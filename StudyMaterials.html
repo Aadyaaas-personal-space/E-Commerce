@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Materials</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #3399ff;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #fff !important;
+    }
+    .form-control {
+      width: 250px;
+    }
+
+    /* Card styling */
+    .product-card {
+      transition: transform 0.3s;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .product-card img {
+      height: 150px;
+      object-fit: contain;
+      padding: 15px;
+    }
+    .btn-buy {
+      background-color: #ff6600;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+    .btn-buy:hover {
+      background-color: #e65c00;
+    }
+
+    /* Grid styling */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="Dashboard2.html">GoMart.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="Shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link active" href="StudyMaterials.html">Study Materials</a></li>
+          <li class="nav-item"><a class="nav-link" href="StyleHub.html">StyleHub</a></li>
+          <li class="nav-item"><a class="nav-link" href="Movies.html">Movies</a></li>
+          <li class="nav-item"><a class="nav-link" href="Furniture.html">Furniture</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="Search items..." aria-label="Search">
+        </form>
+        <li class="nav-item"><a class="nav-link" href="Cart.html"><i class="bi bi-cart"></i></a></li>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h2 class="mb-4 text-center">Study Materials</h2>
+    <div id="productGrid" class="product-grid">
+      <!-- Items will be dynamically added here -->
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {name: 'Pencil', img: 'https://www.kokuyocamlin.com/camel/gallery/packs/drawing-materials/drawing-pencils/na/assorted-pack-of-6-grades/1.jpg'},
+      {name: 'Notebook', img: 'https://m.media-amazon.com/images/I/61m5H1fYccL._UF1000,1000_QL80_.jpg'},
+      {name: 'Pen', img: 'https://m.media-amazon.com/images/I/71XmnK4NmXL._UF1000,1000_QL80_.jpg'},
+      {name: 'Scale', img: 'https://img.icons8.com/color/96/ruler.png'},
+      {name: 'Sharpener', img: 'https://www.faber-castell.com/-/media/Products/Product-Repository/Sharpener/24-24-21-Sharpener/185710-Dual-sharpener-for-artists/Images/185710_10_PM1.ashx?bc=ffffff&as=0&h=900&w=900&sc_lang=en-Glob&hash=F6550F579C0A952D66926C25C3451797'},
+      {name: 'Eraser', img: 'https://img.icons8.com/color/96/eraser.png'},
+      {name: 'Marker', img: 'https://www.kokuyocamlin.com/camlin/camel-access/image/catalog/assets/camlin/markers-and-pens/whiteboard-markers/cartridge-whiteboard-markers/thumbnail/T1.jpg'},
+      {name: 'Highlighter', img: 'https://www.mymart.com.sa/image/cache/catalog/product4/24641-1-1200x1200h.jpeg'},
+      {name: 'Glue Stick', img: 'https://img.icons8.com/color/96/glue.png'},
+      {name: 'Crayons', img: 'https://www.mymart.com.sa/image/cache/catalog/product4/24641-1-1200x1200h.jpeg'},
+      {name: 'Stapler', img: 'https://img.icons8.com/color/96/stapler.png'},
+      {name: 'Paper Clips', img: 'https://m.media-amazon.com/images/I/712F-byVNXL.jpg'},
+      {name: 'Notebook Divider', img: 'https://www.wikihow.com/images/thumb/e/ee/Put-Dividers-in-a-Spiral-Notebook-Step-2.jpg/550px-nowatermark-Put-Dividers-in-a-Spiral-Notebook-Step-2.jpg'},
+      {name: 'Geometry Box', img: 'https://img.icons8.com/color/96/geometry.png'},
+      {name: 'Compass', img: 'https://img.icons8.com/color/96/compass.png'},
+      {name: 'Calculator', img: 'https://img.icons8.com/color/96/calculator.png'},
+      {name: 'Sticky Notes', img: 'https://img.icons8.com/color/96/sticky-notes.png'},
+      {name: 'File Folder', img: 'https://img.icons8.com/color/96/folder-invoices.png'}
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    function displayProducts(filteredProducts) {
+      productGrid.innerHTML = '';
+      filteredProducts.forEach(product => {
+        const card = document.createElement('div');
+        card.classList.add('card', 'product-card', 'text-center', 'p-2');
+        card.innerHTML = `
+          <img src="${product.img}" class="card-img-top" alt="${product.name}">
+          <div class="card-body">
+            <h6 class="card-title">${product.name}</h6>
+            <button class="btn btn-buy">Buy Now</button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    // Display all products initially
+    displayProducts(products);
+
+    // Search functionality
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      const filteredProducts = products.filter(p => p.name.toLowerCase().includes(query));
+      displayProducts(filteredProducts);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

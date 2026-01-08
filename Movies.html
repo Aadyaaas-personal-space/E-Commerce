@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel Movies</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #000; /* Page background changed to black */
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #fff; /* Navbar background changed to white */
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #000 !important; /* Navbar text color changed to black */
+    }
+    .nav-link {
+      color: #000 !important; /* Navbar links color black */
+    }
+    .nav-link.active {
+      font-weight: bold;
+    }
+    .form-control {
+      width: 250px;
+    }
+
+    /* Card styling */
+    .product-card {
+      transition: transform 0.3s;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      background-color: #fff;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .product-card img {
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .btn-buy {
+      background-color: #ff3300;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+    .btn-buy:hover {
+      background-color: #cc2900;
+    }
+    .price {
+      font-weight: bold;
+      color: #ff3300;
+      margin-bottom: 8px;
+    }
+
+    /* Grid styling */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="Dashboard2.html">GoMart.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="Shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="StudyMaterials.html">Study Materials</a></li>
+          <li class="nav-item"><a class="nav-link" href="StyleHub.html">StyleHub</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Movies</a></li>
+          <li class="nav-item"><a class="nav-link" href="Furniture.html">Furniture</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="Search movies..." aria-label="Search">
+        </form>
+        <li class="nav-item"><a class="nav-link" href="Cart.html"><i class="bi bi-cart"></i></a></li>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h2 class="mb-4 text-center text-white">Marvel Movies Collection</h2>
+    <div id="productGrid" class="product-grid">
+      <!-- Items dynamically added here -->
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {name: 'Iron Man', price: 299, img: 'https://upload.wikimedia.org/wikipedia/en/0/02/Iron_Man_%282008_film%29_poster.jpg'},
+      {name: 'The Incredible Hulk', price: 299, img: 'https://images.moviesanywhere.com/af98bdeec9e6b9ea7ed3720e25429b29/865d13d3-da63-4174-ad69-e1fdd446de82.jpg'},
+      {name: 'Iron Man 2', price: 349, img: 'https://images.moviesanywhere.com/f63168b72788f0d189548e7130d3ffac/78720b79-de19-4d10-b80b-1172b068328a.jpg'},
+      {name: 'Thor', price: 349, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs8q3O220rdvnCoVrthkOsldh9_3AZ6vKzrw&s'},
+      {name: 'Captain America: The First Avenger', price: 399, img: 'https://cdn11.bigcommerce.com/s-twbzkv97cv/images/stencil/1280x1280/products/4357/9869/captainamericafirstavenger__08751.1578192366.1280.1280__18307.1619038824.jpg?c=2'},
+      {name: 'The Avengers', price: 499, img: 'https://m.media-amazon.com/images/I/81Q3-wGudPL._UF1000,1000_QL80_.jpg'},
+      {name: 'Iron Man 3', price: 399, img: 'https://images.moviesanywhere.com/9e6a7d319487c4ef58543298ffdc2fb9/9cac9d6f-a5f5-4e3b-91b5-8ad8d538fbb4.jpg'},
+      {name: 'Thor: The Dark World', price: 399, img: 'https://play-lh.googleusercontent.com/gkfJ2yup7xjHgKjm7537it19uiARyww0FgPsAIfnbUr3DqLYE2QaqQ-jCz9iAqIgw-tVAzgBwcXCQdiSXQ'},
+      {name: 'Captain America: The Winter Soldier', price: 449, img: 'https://m.media-amazon.com/images/I/81bYahr4s7L._UF894,1000_QL80_.jpg'},
+      {name: 'Guardians of the Galaxy', price: 499, img: 'https://upload.wikimedia.org/wikipedia/en/3/33/Guardians_of_the_Galaxy_%28film%29_poster.jpg'},
+      {name: 'Avengers: Age of Ultron', price: 499, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwU6MJFHPzhAMCkbsq4e8a0QjZyRTSu6ls1g&s'},
+      {name: 'Ant-Man', price: 399, img: 'https://images.moviesanywhere.com/13421a5712257645b569175472983f39/7964cad0-bccf-4d88-8d4c-3dae3301de2b.jpg'},
+      {name: 'Captain America: Civil War', price: 549, img: 'https://upload.wikimedia.org/wikipedia/en/5/53/Captain_America_Civil_War_poster.jpg'},
+      {name: 'Doctor Strange', price: 449, img: 'https://images-cdn.ubuy.co.in/665896547feb56370858cb22-doctor-strange-dvd-disney-action.jpg'},
+      {name: 'Guardians of the Galaxy Vol. 2', price: 499, img: 'https://lumiere-a.akamaihd.net/v1/images/p_guardiansofthegalaxyvol2_19888_6cc63663.jpeg'},
+      {name: 'Spider-Man: Homecoming', price: 499, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpriA2r2LwIZux1achALluyXUcuqcq1XrMfw&s'},
+      {name: 'Thor: Ragnarok', price: 549, img: 'https://musicart.xboxlive.com/7/8df05000-0000-0000-0000-000000000002/504/image.jpg'},
+      {name: 'Black Panther', price: 599, img: 'https://m.media-amazon.com/images/M/MV5BMTg1MTY2MjYzNV5BMl5BanBnXkFtZTgwMTc4NTMwNDI@._V1_.jpg'},
+      {name: 'Avengers: Infinity War', price: 649, img: 'https://m.media-amazon.com/images/M/MV5BMjMxNjY2MDU1OV5BMl5BanBnXkFtZTgwNzY1MTUwNTM@._V1_FMjpg_UX1000_.jpg'},
+      {name: 'Ant-Man and the Wasp', price: 549, img: 'https://m.media-amazon.com/images/I/81MckjLv74L._UF1000,1000_QL80_.jpg'},
+      {name: 'Captain Marvel', price: 599, img: 'https://upload.wikimedia.org/wikipedia/en/4/4e/Captain_Marvel_%28film%29_poster.jpg'},
+      {name: 'Avengers: Endgame', price: 699, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfU7_V5W4t7GHOZksZJRPyMEib_BLpmdK4Zw&s'},
+      {name: 'Spider-Man: Far From Home', price: 599, img: 'https://cdn.marvel.com/content/1x/sffh_london-high-res.jpg'},
+      {name: 'Black Widow', price: 649, img: 'https://m.media-amazon.com/images/I/81Jgy1tfvcL._UF1000,1000_QL80_.jpg'},
+      {name: 'Shang-Chi and the Legend of the Ten Rings', price: 699, img: 'https://upload.wikimedia.org/wikipedia/en/7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg'},
+      {name: 'Spider-Man: No Way Home', price: 749, img: 'https://resizing.flixster.com/8PNiwC2bpe9OecfYZSOVkvYC5vk=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2U5NGM0Y2Q1LTAyYTItNGFjNC1hNWZhLWMzYjJjOTdjMTFhOS5qcGc='}
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    function displayProducts(filteredProducts) {
+      productGrid.innerHTML = '';
+      filteredProducts.forEach(product => {
+        const card = document.createElement('div');
+        card.classList.add('card', 'product-card', 'text-center', 'p-2');
+        card.innerHTML = `
+          <img src="${product.img}" class="card-img-top" alt="${product.name}">
+          <div class="card-body">
+            <h6 class="card-title">${product.name}</h6>
+            <p class="price">₹${product.price}</p>
+            <button class="btn btn-buy">Buy Now</button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    // Display all products initially
+    displayProducts(products);
+
+    // Search functionality
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      const filteredProducts = products.filter(p => p.name.toLowerCase().includes(query));
+      displayProducts(filteredProducts);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

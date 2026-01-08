@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Address - GoMart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #e8f9e8; /* very light green */
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      background-color: #28a745;
+    }
+
+    .navbar-brand {
+      color: white !important;
+      font-weight: bold;
+      font-size: 1.6rem;
+    }
+
+    .address-container {
+      max-width: 850px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px 40px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #28a745;
+      border-bottom: 2px solid #28a745;
+      padding-bottom: 10px;
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-weight: 500;
+    }
+
+    .btn-add {
+      background-color: #28a745;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 10px 20px;
+      border: none;
+    }
+
+    .btn-add:hover {
+      background-color: #218838;
+    }
+
+    .btn-next {
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 10px 20px;
+      border: none;
+    }
+
+    .btn-next:hover {
+      background-color: #0056b3;
+    }
+
+    .modal-content {
+      border-radius: 12px;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .modal-content i {
+      font-size: 50px;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background-color: black;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="Dashboard2.html">GoMart.</a>
+    </div>
+  </nav>
+
+  <!-- Address Form -->
+  <div class="address-container">
+    <h4 class="section-title">Delivery Address</h4>
+
+    <form id="addressForm">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" placeholder="Enter your name" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mobile Number</label>
+          <input type="text" class="form-control" placeholder="Enter mobile number" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Flat, House no., Building, Company, Apartment</label>
+        <input type="text" class="form-control" placeholder="Enter full address" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Area, Colony, Street, Sector, Village</label>
+        <input type="text" class="form-control" placeholder="Enter area or street" required>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">City</label>
+          <input type="text" class="form-control" placeholder="Enter city" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">State</label>
+          <input type="text" class="form-control" placeholder="Enter state" required>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Pincode</label>
+          <input type="text" class="form-control" placeholder="Enter pincode" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Landmark (optional)</label>
+          <input type="text" class="form-control" placeholder="Nearby landmark">
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="button" class="btn-add me-3" data-bs-toggle="modal" data-bs-target="#addSuccessModal">
+          <i class="bi bi-plus-circle me-1"></i>ADD
+        </button>
+        <button type="button" class="btn-next" id="nextBtn">
+          NEXT <i class="bi bi-arrow-right-circle ms-1"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Add Success Modal -->
+  <div class="modal fade" id="addSuccessModal" tabindex="-1" aria-labelledby="addSuccessModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <i class="bi bi-check-circle-fill"></i>
+        <h5>Address Added Successfully!</h5>
+        <p class="text-muted mb-3">Your address has been saved for this order.</p>
+        <button class="btn btn-success" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 GoMart. All Rights Reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("nextBtn").addEventListener("click", function () {
+      alert("Proceeding to Payment...");
+      window.location.href = "Payment.html";
+    });
+  </script>
+
+</body>
+</html>

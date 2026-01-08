@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoCart Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #e6f3ff;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 10px 20px;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #007bff;
+      font-size: 1.5rem;
+    }
+    .navbar .form-control {
+      width: 250px;
+      border-radius: 20px;
+    }
+    .nav-link {
+      color: #333 !important;
+      margin-right: 10px;
+    }
+    .dropdown-toggle {
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 0.9rem;
+    }
+    .profile-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      margin: 40px auto;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .hero-left {
+      background: url("https://i.ytimg.com/vi/_-AS5DtDeqs/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCQWL5rM0qjqW93zHGyprrudzcxOw") center/cover no-repeat;
+      border-radius: 20px;
+      padding: 60px;
+      width: 65%;
+      display: flex;
+      align-items: center;
+      color: white;
+      position: relative;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .hero-left h2 {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .hero-left p {
+      font-size: 1.2rem;
+      margin: 15px 0;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 30%;
+    }
+    .hero-card {
+      background: white;
+      border-radius: 20px;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .hero-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Products Section */
+    .product-section {
+      margin: 40px auto;
+      width: 90%;
+    }
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .rating {
+      color: gold;
+    }
+
+    /* Footer */
+    footer {
+      background-color: white;
+      padding: 20px 0;
+      text-align: center;
+      margin-top: 40px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <a class="navbar-brand" href="Dashboard2.html">GoMart.</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="Shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="Offers.html">Offers</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+      </ul>
+      <input class="form-control me-2" id="searchBox" type="search" placeholder="Search products">
+      <div class="dropdown me-3">
+        <button class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">Lang</button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="Dashboard2.html">English</a></li>
+          <li><a class="dropdown-item" href="Dashboard2.html">Hindi</a></li>
+          <li><a class="dropdown-item" href="Dashboard2.html">Marathi</a></li>
+          <li><a class="dropdown-item" href="Dashboard2.html">Gujarati</a></li>
+        </ul>
+      </div>
+      <a href="Profile.html" class="btn btn-outline-primary profile-btn">
+        <i class="bi bi-person"></i></a>
+      <a href="Cart.html" class="btn btn-outline-primary cart-btn">
+        <i class="bi bi-cart"></i></a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero-section container">
+    <div class="hero-left">
+      <div class="hero-content">
+        <h2>Gadgets you'll love.<br>Prices you'll trust.</h2>
+        <p>Starting from <strong>₹1,74,499</strong></p>
+        <button class="btn btn-primary">Shop Now</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <h5>Best Products</h5>
+        <img src="https://images.samsung.com/is/image/samsung/assets/in/smartphones/galaxy-s24-fe/buy/S24_FE_Group_KV_Global_MO.jpg?imbypass=true" alt="Product">
+        <p><a href="Shop.html">View More →</a></p>
+      </div>
+      <div class="hero-card">
+        <h5>20% Discount</h5>
+        <img src="https://www.lapcare.com/cdn/shop/files/1_2.jpg?v=1757325866&width=3500" alt="Offer">
+        <p><a href="Shop.html">Grab Now →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div class="product-section">
+    <h3 class="mb-4 text-center">Popular Products</h3>
+    <div class="row g-4" id="productContainer">
+      <!-- JS will load products here -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+<footer class="text-white" style="background-color: #1c0f36; padding: 40px 20px;">
+  <div class="container">
+    <div class="row">
+      <!-- Left: Logo & Description -->
+      <div class="col-md-4 mb-4">
+        <h4>GoMart.</h4>
+        <p>Your one-stop platform for the latest gadgets, laptops, and electronics at unbeatable prices. Shop with trust and ease!</p>
+      </div>
+
+      <!-- Center: Contact Details -->
+      <div class="col-md-4 mb-4 text-center">
+        <h5>Contact Us</h5>
+        <p>Email: support@gomart.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: 123 Tech Street, Mumbai, India</p>
+      </div>
+
+      <!-- Right: Query Form -->
+      <div class="col-md-4 mb-4">
+        <h5>Have a Query?</h5>
+        <form>
+          <div class="mb-2">
+            <input type="text" class="form-control form-control-sm" placeholder="Your Name" required>
+          </div>
+          <div class="mb-2">
+            <input type="email" class="form-control form-control-sm" placeholder="Your Email" required>
+          </div>
+          <div class="mb-2">
+            <textarea class="form-control form-control-sm" rows="2" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <hr style="border-color: rgba(255,255,255,0.2);">
+
+    <div class="text-center mt-4">
+      <p>© All Rights Reserved By GoMart 2025.</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const products = [
+      {name: 'iPhone 14 Pro', category: 'Mobile', desc: 'Apple smartphone with A16 chip', price: '₹1,25,000', img: 'https://m.media-amazon.com/images/I/71ZDY57yTQL._UF1000,1000_QL80_.jpg'},
+      {name: 'Samsung Galaxy S23', category: 'Mobile', desc: 'Flagship Android phone', price: '₹79,999', img: 'https://rukminim2.flixcart.com/image/480/640/xif0q/mobile/t/0/g/-original-imah4zp7fvqp8wev.jpeg?q=20'},
+      {name: 'OnePlus 12', category: 'Mobile', desc: 'Performance redefined', price: '₹59,999', img: 'https://technoor.me/wp-content/uploads/2023/12/oneplus-12-color_1.jpeg'},
+      {name: 'MacBook Air M2', category: 'Laptop', desc: 'Lightweight Apple laptop', price: '₹1,19,999', img: 'https://m.media-amazon.com/images/I/719C6bJv8jL._UF1000,1000_QL80_.jpg'},
+      {name: 'Dell XPS 13', category: 'Laptop', desc: 'Compact and powerful laptop', price: '₹1,09,999', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600'},
+      {name: 'HP Pavilion 15', category: 'Laptop', desc: 'Everyday performance', price: '₹72,000', img: 'https://m.media-amazon.com/images/I/71lWuRFiCoL.jpg'},
+      {name: 'HP EliteBook 840 g6', category: 'Laptop', desc: 'Dynamic performance', price: '₹1,25,000', img: 'https://m.media-amazon.com/images/I/611-KmzW8QL._UF350,350_QL80_.jpg'},
+      {name: 'boAt Airdopes 161', category: 'Earbuds', desc: 'Good Sound', price: '₹2,999', img: 'https://www.boat-lifestyle.com/cdn/shop/files/ACCG6DS7WDJHGWSH_0_1024x.png?v=1727669669'},
+      {name: 'Noise Buds N1', category: 'Earbuds', desc: 'Noise Cancelation', price: '₹2,600', img: 'https://m.media-amazon.com/images/I/51ptyuMXIeL._UF1000,1000_QL80_.jpg'},
+      {name: 'Signatize Bluetooth', category: 'Earbuds', desc: 'Dynamic performance', price: '₹1,699', img: 'https://signatize.in/wp-content/uploads/2024/05/Untitled-1-37.jpg'},
+      {name: 'Sony WH-1000XM5', category: 'Headphones', desc: 'Noise-cancelling headphones', price: '₹29,990', img: 'https://m.media-amazon.com/images/I/61ULAZmt9NL.jpg'},
+      {name: 'Boat Rockerz 550', category: 'Headphones', desc: 'Wireless Bluetooth headphones', price: '₹2,999', img: 'https://m.media-amazon.com/images/I/61wkUsZxKjL._UF1000,1000_QL80_.jpg'},
+      {name: 'Asus ROG Strix', category: 'Laptop', desc: 'Gaming powerhouse', price: '₹1,49,999', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600'},
+      {name: 'Apple Watch Series 9', category: 'Smartwatch', desc: 'Advanced fitness tracking', price: '₹45,999', img: 'https://www.designinfo.in/wp-content/uploads/2024/08/Apple-Watch-Series-9-GPS-Cellular-41mm-Smartwatch-with-Pink-Aluminum-Case-with-Light-Pink-Sport-Band-ML.-2-485x485-optimized.webp'},
+      {name: 'Mi Band 8', category: 'Smartwatch', desc: 'Affordable fitness tracker', price: '₹2,999', img: 'https://furper.com/cdn/shop/products/xiaomi-mi-band-8-fitness-band-with-spo2-sensor-162-inch-amoled-display-smart-band-xiaomi-white-632327_1024x1024.jpg?v=1682013533'},
+      {name: 'Canon EOS 1500D', category: 'Camera', desc: 'DSLR camera for beginners', price: '₹38,999', img: 'https://fotocentreindia.com/wp-content/uploads/2018/03/Canon-DSLR-Camera-EOS-1500D-with-18-55mm-IS-II-Online-Buy-Mumbai-India-2.jpg'}
+    ];
+
+    function renderProducts(items) {
+      const container = document.getElementById('productContainer');
+      container.innerHTML = '';
+      items.forEach(p => {
+        container.innerHTML += `
+          <div class="col-md-3">
+            <div class="product-card">
+              <img src="${p.img}" alt="${p.name}">
+              <h5>${p.name}</h5>
+              <p>${p.desc}</p>
+              <div class="rating">★★★★★</div>
+              <h6>${p.price}</h6>
+              <button class="btn btn-outline-primary btn-sm mt-2">Add to Cart</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    document.getElementById('searchBox').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(q));
+      renderProducts(filtered);
+    });
+
+    // Initial render
+    renderProducts(products);
+  </script>
+</body>
+</html>

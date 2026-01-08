@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #fffaf0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #ff6600;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #fff !important;
+    }
+    .form-control {
+      width: 250px;
+    }
+
+    /* Card styling */
+    .product-card {
+      transition: transform 0.3s;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .product-card img {
+      height: 180px;
+      object-fit: contain;
+      padding: 15px;
+    }
+    .btn-buy {
+      background-color: #3399ff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+    .btn-buy:hover {
+      background-color: #287acc;
+    }
+
+    /* Grid styling */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #ff3300;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="Dashboard2.html">GoMart.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="Shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="StudyMaterials.html">Study Materials</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">StyleHub</a></li>
+          <li class="nav-item"><a class="nav-link" href="Movies.html">Movies</a></li>
+          <li class="nav-item"><a class="nav-link" href="Furniture.html">Furniture</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="Search items..." aria-label="Search">
+        </form>
+        <li class="nav-item"><a class="nav-link" href="Cart.html"><i class="bi bi-cart"></i></a></li>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h2 class="mb-4 text-center">StyleHub - Fashion Collection</h2>
+    <div id="productGrid" class="product-grid">
+      <!-- Items dynamically added here -->
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {name: 'Mens T-Shirt', price: 499, img: 'https://d2fy0k1bcbbnwr.cloudfront.net/Designs_Inners_and_Outers/Tshirts/Men/tshirt_hs_men_pat_d48_o.jpg'},
+      {name: 'Mens Shirt', price: 799, img: 'https://m.media-amazon.com/images/I/61ghiixYl6L._UY350_.jpg'},
+      {name: 'Mens Jeans', price: 1299, img: 'https://cdn.linenclub.com/media/catalog/product/cache/d8d099ed0f54be45d4eb2c71c1a3b40d/c/o/codnsdj929547_0.jpg'},
+      {name: 'Womens Dress', price: 1499, img: 'https://img.faballey.com/images/Product/XKS03763F/d3.jpg'},
+      {name: 'Womens Skirt', price: 899, img: 'https://imagescdn.vanheusenindia.com/img/app/product/7/760228-14135896.jpg'},
+      {name: 'Womens Top', price: 599, img: 'https://m.media-amazon.com/images/I/91yBSUpbYNL._UY1100_.jpg'},
+      {name: 'Suit', price: 4999, img: 'https://www.mysuittailor.com/cdn/shop/files/NY_Grey_Suit-upload.jpg?v=1753165727'},
+      {name: 'Kurta', price: 1099, img: 'https://www.rudraaksha.in/cdn/shop/files/629be482-504a-49bb-9c31-6e86936996f7.jpg?v=1722943463&width=1946'},
+      {name: 'Kurti', price: 899, img: 'https://www.suratfabric.com/wp-content/uploads/2024/07/Kalaroop-Kriti-by-Kajree-VIscose-Kurti-Catalog-6-Pcs-5.jpeg'},
+      {name: 'One Piece Dress', price: 1599, img: 'https://images.meesho.com/images/products/311034995/y61fb_512.jpg'},
+      {name: 'Children T-Shirt', price: 399, img: 'https://outoforder.in/wp-content/uploads/2020/10/Teletubbies-Kids-T-shirt-01.jpg'},
+      {name: 'Children Shorts', price: 499, img: 'https://m.media-amazon.com/images/I/81H90aEQ6JL._UY1100_.jpg'},
+      {name: 'Sweater', price: 999, img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Jersei-coll-alt.jpg/250px-Jersei-coll-alt.jpg'},
+      {name: 'Jacket', price: 1999, img: 'https://m.media-amazon.com/images/I/41x1e6eIYnL._SR290,290_.jpg'},
+      {name: 'Blazer', price: 2499, img: 'https://frenchcrown.in/cdn/shop/files/BL695_2.jpg?v=1737976063&width=3500'},
+      {name: 'Leggings', price: 699, img: 'https://m.media-amazon.com/images/I/71h1K4-mB+L._UY1100_.jpg'},
+      {name: 'Pajama Set', price: 799, img: 'https://www.miazi.in/cdn/shop/files/51A0715_1.jpg?v=1722359999&width=1200'},
+      {name: 'Shorts', price: 499, img: 'https://images-cdn.ubuy.co.in/65bf66387ddba321263ddcbf-russell-boys-active-solid-shorts.jpg'},
+      {name: 'Track Pants', price: 899, img: 'https://imagescdn.vanheusenindia.com/img/app/product/6/664055-11521764.jpg?auto=format&w=390'},
+      {name: 'Cap', price: 299, img: 'https://m.media-amazon.com/images/I/41el0o4r9uL._SR290,290_.jpg'},
+      {name: 'Scarf', price: 399, img: 'https://www.stormtechusa.com/cdn/shop/products/SCX-1-04000000-FRONT.jpg?v=1747760342&width=1200'},
+      {name: 'Shoes', price: 1499, img: 'https://www.campusshoes.com/cdn/shop/files/LEVEL_LEVEL_WHT-L.GRY_07_831c7a2c-ff1b-4011-9268-b11f984219c6_1200x1200.webp?v=1757580207'},
+      {name: 'Sandals', price: 799, img: 'https://nisolo.com/cdn/shop/files/WF-3226-BLK_45_Pair_ae4067b2-92f0-4f63-8066-86af9d2e774e.jpg?v=1739935002&width=1200'},
+      {name: 'Handbag', price: 1299, img: 'https://m.media-amazon.com/images/I/812rQjFNxaL._UY1000_.jpg'},
+      {name: 'Backpack', price: 1099, img: 'https://m.media-amazon.com/images/I/61AtqEZBfFL._UY1100_.jpg'}
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    function displayProducts(filteredProducts) {
+      productGrid.innerHTML = '';
+      filteredProducts.forEach(product => {
+        const card = document.createElement('div');
+        card.classList.add('card', 'product-card', 'text-center', 'p-2');
+        card.innerHTML = `
+          <img src="${product.img}" class="card-img-top" alt="${product.name}">
+          <div class="card-body">
+            <h6 class="card-title">${product.name}</h6>
+            <p class="price">₹${product.price}</p>
+            <button class="btn btn-buy">Buy Now</button>
+          </div>
+        `;
+        productGrid.appendChild(card);
+      });
+    }
+
+    // Display all products initially
+    displayProducts(products);
+
+    // Search functionality
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      const filteredProducts = products.filter(p => p.name.toLowerCase().includes(query));
+      displayProducts(filteredProducts);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
